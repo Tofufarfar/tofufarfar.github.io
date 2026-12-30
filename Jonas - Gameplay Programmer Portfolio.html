@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jonas — Gameplay Programmer & Systems Designer</title>
+  <!-- Tailwind CSS via CDN (zero build step, fully portable) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0d1117',
+            panel: '#161b22',
+            panelHover: '#1c2128',
+            borderMuted: '#30363d',
+            accent: '#38bdf8',
+            accentEmerald: '#34d399',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle grid background texture for a technical game-dev feel */
+    body {
+      background-color: #0d1117;
+      color: #e6edf3;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(52, 211, 153, 0.04) 0%, transparent 40%),
+        linear-gradient(to right, rgba(48, 54, 61, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(48, 54, 61, 0.14) 1px, transparent 1px);
+      background-size: auto, auto, 48px 48px, 48px 48px;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d1117;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #30363d;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #484f58;
+    }
+
+    /* Modal transition */
+    .modal-backdrop {
+      transition: opacity 0.2s ease;
+    }
+    .modal-content {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+    }
+
+    /* Toast notification */
+    #toast {
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
+
+  <!-- =========================================================
+       1. STICKY TOP NAVIGATION BAR
+       ========================================================= -->
+  <header class="sticky top-0 z-40 w-full border-b border-borderMuted/80 bg-obsidian/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand / Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-panel border border-borderMuted flex items-center justify-center font-mono text-sm font-semibold text-accent group-hover:border-accent/60 transition-colors">
+          J/
+        </span>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:gap-2">
+          <span class="font-semibold text-sm sm:text-base tracking-tight text-white">Jonas</span>
+          <span class="hidden sm:inline text-borderMuted">—</span>
+          <span class="text-xs sm:text-sm text-slate-400 font-mono">Gameplay Programmer</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#projects" class="hover:text-accent transition-colors">Projects</a>
+        <a href="#about" class="hover:text-accent transition-colors">About</a>
+        <a href="#skills" class="hover:text-accent transition-colors">Skills</a>
+        <a href="#contact" class="hover:text-accent transition-colors">Contact</a>
+      </nav>
+
+      <!-- Status Badge & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono hover:bg-emerald-500/20 transition-colors">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+          </span>
+          Open for LIA Internship · Stockholm
+        </a>
+
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-borderMuted bg-panel text-slate-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-borderMuted bg-panel px-4 py-3 space-y-2 text-sm">
+      <a href="#projects" class="block py-2 text-slate-300 hover:text-accent mobile-nav-link">Projects</a>
+      <a href="#about" class="block py-2 text-slate-300 hover:text-accent mobile-nav-link">About</a>
+      <a href="#skills" class="block py-2 text-slate-300 hover:text-accent mobile-nav-link">Skills</a>
+      <a href="#contact" class="block py-2 text-slate-300 hover:text-accent mobile-nav-link">Contact</a>
+      <div class="pt-2 border-t border-borderMuted/60">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Open for LIA Internship · Stockholm
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- =========================================================
+         2. HERO SECTION
+         ========================================================= -->
+    <section class="pt-16 pb-16 sm:pt-24 sm:pb-24 border-b border-borderMuted/60">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-panel border border-borderMuted text-xs font-mono text-accent mb-6">
+          <span>Futuregames Stockholm</span>
+          <span class="text-borderMuted">/</span>
+          <span class="text-slate-300">Class of 2026–2028</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] mb-6">
+          Gameplay Programmer &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-emerald-400">Systems Designer</span>
+        </h1>
+
+        <p class="text-lg sm:text-xl text-slate-400 leading-relaxed mb-8 max-w-2xl">
+          Building responsive mechanics, UI systems, and custom tooling in
+          <span class="text-slate-200 font-medium">C#</span>,
+          <span class="text-slate-200 font-medium">Unity</span>, and
+          <span class="text-slate-200 font-medium">Godot</span>.
+          Currently studying at Futuregames Stockholm, focused on tight game feel and maintainable architecture.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+          <button
+            onclick="openCaseStudy('gp1')"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-sky-500/15"
+          >
+            <span>View Game Project 1</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
+          </button>
+
+          <a
+            href="#projects"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-panel hover:bg-panelHover border border-borderMuted text-slate-200 font-medium text-sm transition-colors"
+          >
+            Browse All Projects
+          </a>
+
+          <!-- GitHub Link -->
+          <a
+            href="https://github.com/your-username"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            class="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-panel hover:bg-panelHover border border-borderMuted text-slate-300 hover:text-white text-sm transition-colors"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            <span class="hidden sm:inline">GitHub</span>
+          </a>
+
+          <!-- LinkedIn Link -->
+          <a
+            href="https://linkedin.com/in/your-username"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            class="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-panel hover:bg-panelHover border border-borderMuted text-slate-300 hover:text-white text-sm transition-colors"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+            </svg>
+            <span class="hidden sm:inline">LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. FEATURED PROJECTS & FILTERABLE GRID
+         ========================================================= -->
+    <section id="projects" class="py-16 sm:py-20 border-b border-borderMuted/60 scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider text-accent mb-2">// Selected Works</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Featured Projects</h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by technology">
+          <button data-filter="all" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs font-mono border transition-all bg-sky-500/15 border-sky-400/60 text-sky-300">
+            All
+          </button>
+          <button data-filter="unity" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs font-mono border transition-all bg-panel border-borderMuted text-slate-400 hover:text-white hover:border-slate-500">
+            Unity
+          </button>
+          <button data-filter="godot" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs font-mono border transition-all bg-panel border-borderMuted text-slate-400 hover:text-white hover:border-slate-500">
+            Godot
+          </button>
+          <button data-filter="tooling" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs font-mono border transition-all bg-panel border-borderMuted text-slate-400 hover:text-white hover:border-slate-500">
+            Tooling
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated dynamically via JS from PROJECTS data so adding future projects is effortless -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. ABOUT & TECHNICAL SKILLS SECTION
+         ========================================================= -->
+    <section id="about" class="py-16 sm:py-20 border-b border-borderMuted/60 scroll-mt-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        <!-- About Column -->
+        <div class="lg:col-span-6">
+          <p class="font-mono text-xs uppercase tracking-wider text-accent mb-2">// About</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-5">
+            Analytical systems thinker building playable experiences.
+          </h2>
+          <div class="space-y-4 text-slate-300 leading-relaxed text-sm sm:text-base">
+            <p>
+              I'm Jonas, a game development student at <strong class="text-white font-medium">Futuregames in Stockholm</strong> with a background in technical operations and workflow automation. Before diving into game development full-time, I spent years optimizing processes, debugging complex systems, and building scripts that remove friction for real users.
+            </p>
+            <p>
+              Today, I channel that systems-first mindset into <strong class="text-white font-medium">Gameplay Programming</strong> as a stepping stone toward <strong class="text-white font-medium">Game &amp; Systems Design</strong>. I love turning vague ideas into crisp, testable mechanics—and backing them up with clean UI, responsive feedback, and lightweight tooling so the whole team can iterate faster.
+            </p>
+            <p class="text-slate-400 font-mono text-xs sm:text-sm pt-2 border-t border-borderMuted/60">
+              Currently documenting Game Project 1 &amp; seeking a <span class="text-emerald-400">LIA Internship</span> in Stockholm.
+            </p>
+          </div>
+        </div>
+
+        <!-- Skills Column -->
+        <div id="skills" class="lg:col-span-6 scroll-mt-20">
+          <p class="font-mono text-xs uppercase tracking-wider text-accent mb-2">// Stack &amp; Toolset</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-5">Technical Skills</h2>
+
+          <div class="space-y-5">
+            <!-- Group 1 -->
+            <div class="p-4 rounded-xl bg-panel border border-borderMuted">
+              <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">Engines &amp; Languages</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderMuted text-xs font-mono text-sky-300">C#</span>
+                <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderMuted text-xs font-mono text-sky-300">C++</span>
+                <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderMuted text-xs font-mono text-slate-200">Unity</span>
+                <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderMuted text-xs font-mono text-slate-200">Godot</span>
+                <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderMuted text-xs font-mono text-slate-300">JavaScript</span>
+                <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderMuted text-xs font-mono text-slate-300">Python</span>
+              </div>
+            </div>
+
+            <!-- Group 2 -->
+            <div class="p-4 rounded-xl bg-panel border border-borderMuted">
+              <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">Tools &amp; Workflows</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderMuted text-xs font-mono text-emerald-300">Git / GitHub</span>
+                <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderMuted text-xs font-mono text-slate-200">AutoHotkey v2</span>
+                <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderMuted text-xs font-mono text-slate-200">n8n</span>
+                <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderMuted text-xs font-mono text-slate-300">Excel / Sheets</span>
+              </div>
+            </div>
+
+            <!-- Group 3 -->
+            <div class="p-4 rounded-xl bg-panel border border-borderMuted">
+              <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">Focus Areas</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderMuted text-xs font-mono text-slate-200">Gameplay Systems</span>
+                <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderMuted text-xs font-mono text-slate-200">UI/UX Polish</span>
+                <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderMuted text-xs font-mono text-slate-200">Prototyping</span>
+                <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderMuted text-xs font-mono text-slate-200">Debugging</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. FOOTER / CONTACT SECTION
+         ========================================================= -->
+    <footer id="contact" class="py-16 sm:py-20 scroll-mt-16">
+      <div class="rounded-2xl bg-panel border border-borderMuted p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="max-w-xl">
+          <p class="font-mono text-xs uppercase tracking-wider text-accent mb-2">// Let's Connect</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-2">
+            Open for LIA Internships &amp; Studio Chats
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            Based in Stockholm, Sweden. Always happy to talk gameplay programming, systems design, or walk through my Game Project 1 codebase.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button
+            onclick="copyEmail('jonas@example.com')"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            <span>Copy Email</span>
+          </button>
+
+          <a
+            href="https://github.com/your-username"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-3 rounded-lg bg-obsidian hover:bg-panelHover border border-borderMuted text-slate-200 text-sm font-medium transition-colors"
+          >
+            GitHub
+          </a>
+
+          <a
+            href="https://linkedin.com/in/your-username"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-3 rounded-lg bg-obsidian hover:bg-panelHover border border-borderMuted text-slate-200 text-sm font-medium transition-colors"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-borderMuted/50 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 font-mono">
+        <span>© 2026 Jonas · Stockholm, Sweden</span>
+        <span>Built as a static portable site · Ready for GitHub Pages &amp; custom domain.</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       INTERACTIVE CASE STUDY MODAL
+       ========================================================= -->
+  <div id="caseStudyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <!-- Backdrop -->
+    <div id="modalBackdrop" class="modal-backdrop absolute inset-0 bg-black/80 backdrop-blur-sm opacity-0"></div>
+
+    <!-- Modal Panel -->
+    <div id="modalContent" class="modal-content relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl bg-obsidian border border-borderMuted shadow-2xl opacity-0 translate-y-4">
+      <!-- Sticky Modal Header -->
+      <div class="sticky top-0 z-10 flex items-start justify-between gap-4 px-6 py-4 bg-obsidian/95 backdrop-blur-md border-b border-borderMuted">
+        <div>
+          <div id="modalMeta" class="font-mono text-xs text-accent mb-1"></div>
+          <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-white tracking-tight"></h3>
+        </div>
+        <button id="closeModalBtn" aria-label="Close modal" class="p-2 rounded-lg bg-panel border border-borderMuted text-slate-400 hover:text-white hover:border-slate-500 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="modalBody" class="p-6 space-y-8">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback for Copy Email / Actions -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-lg bg-panel border border-emerald-500/40 text-emerald-300 text-xs font-mono shadow-xl opacity-0 translate-y-4 pointer-events-none">
+    Email copied to clipboard!
+  </div>
+
+  <!-- =========================================================
+       PORTFOLIO DATA & INTERACTION LOGIC
+       Easily edit the PROJECTS array below to update your site.
+       ========================================================= -->
+  <script>
+    const PROJECTS = [
+      {
+        id: 'gp1',
+        featured: true,
+        title: 'Game Project 1',
+        subtitle: 'Futuregames · Unity / C#',
+        categories: ['unity', 'tooling'],
+        badges: ['Gameplay Systems', 'UI Architecture', 'Retrospective'],
+        summary: 'Core gameplay systems, modular UI architecture, and team-facing debugging tools built during Futuregames’ first major collaborative game project.',
+        roleShort: 'Gameplay Programmer & UI Systems',
+        duration: 'Game Project 1 (Team Project)',
+        mediaLabel: 'assets/gp1-gameplay-demo.webm (Replace with your 16:9 clip or YouTube embed)',
+        roles: [
+          'Designed and implemented core player-facing gameplay mechanics and state transitions in C#.',
+          'Built a decoupled UI architecture (HUD, pause/settings menus, and event-driven feedback) to avoid tight coupling with gameplay scripts.',
+          'Created lightweight inspector/debug tooling so designers could tweak variables without recompiling.',
+          'Separated personal commits and architectural ownership clearly from teammate contributions.'
+        ],
+        codeTitle: 'StateMachineController.cs — Clean Gameplay State & UI Event Bridge',
+        codeSnippet: `public sealed class PlayerStateController : MonoBehaviour
+{
+    public event Action<PlayerState> OnStateChanged;
+    public PlayerState CurrentState { get; private set; } = PlayerState.Idle;
+
+    public void TransitionTo(PlayerState nextState)
+    {
+        if (CurrentState == nextState) return;
+
+        // Exit previous state cleanly before entering the next
+        HandleExit(CurrentState);
+        CurrentState = nextState;
+        HandleEnter(CurrentState);
+
+        // Decoupled UI / Audio listeners react without direct references
+        OnStateChanged?.Invoke(CurrentState);
+    }
+
+    private void HandleEnter(PlayerState state) { /* Reset timers, trigger anim */ }
+    private void HandleExit(PlayerState state)  { /* Clear buffered inputs */ }
+}`,
+        challenges: [
+          'Biggest Challenge: Keeping UI and gameplay states synchronized under rapid input and pause/resume edge cases. Solved by routing state updates through a single C# event bridge rather than polling in Update().',
+          'Scope Management: Learned to ship a clean, testable vertical slice early so playtesters could give meaningful feedback before polishing edge visuals.',
+          'Next Steps: Add automated play-mode sanity checks and expose more tunable parameters via ScriptableObjects.'
+        ],
+        links: [
+          { label: 'Source Code (GitHub)', url: 'https://github.com/your-username/game-project-1' },
+          { label: 'Playable Build / Itch.io', url: 'https://your-username.itch.io/game-project-1' }
+        ]
+      },
+      {
+        id: 'jam02',
+        featured: false,
+        title: 'ThatGameJam02 Entry',
+        subtitle: 'Game Jam · 2026',
+        categories: ['unity'],
+        badges: ['Rapid Prototyping', 'UI Polish', 'Game Feel'],
+        summary: 'Fast-paced jam submission focused on responsive controls, punchy UI feedback, and shipping a complete playable loop under tight time constraints.',
+        roleShort: 'Gameplay Programmer & Polish',
+        duration: 'Game Jam Sprint · 2026',
+        mediaLabel: 'assets/thatgamejam02-clip.webm (Replace with your 16:9 clip or GIF)',
+        roles: [
+          'Prototyped the core gameplay loop inside the first few hours to lock in fun early.',
+          'Implemented juicy UI transitions, hit-feedback cues, and clear visual signifiers for player actions.',
+          'Handled final build stability, resolution scaling, and last-minute bug triage before submission.'
+        ],
+        codeTitle: 'JuiceFeedback.cs — Reusable Micro-Interaction Helper',
+        codeSnippet: `public class JuiceFeedback : MonoBehaviour
+{
+    [SerializeField] private float punchScale = 1.15f;
+    [SerializeField] private float duration = 0.12f;
+
+    public void TriggerPunch()
+    {
+        StopAllCoroutines();
+        StartCoroutine(PunchRoutine());
+    }
+
+    private IEnumerator PunchRoutine()
+    {
+        Vector3 baseScale = Vector3.one;
+        float t = 0f;
+        while (t < duration)
+        {
+            t += Time.unscaledDeltaTime;
+            float curve = Mathf.Sin((t / duration) * Mathf.PI);
+            transform.localScale = Vector3.Lerp(baseScale, baseScale * punchScale, curve);
+            yield return null;
+        }
+        transform.localScale = baseScale;
+    }
+}`,
+        challenges: [
+          'Learned how much perceived responsiveness comes from small unscaled-time UI animations and audio timing.',
+          'Prioritized cutting secondary features early to guarantee a finished, playable jam entry on deadline.'
+        ],
+        links: [
+          { label: 'Jam Page (Itch.io)', url: 'https://your-username.itch.io/thatgamejam02' },
+          { label: 'Repository (GitHub)', url: 'https://github.com/your-username/thatgamejam02' }
+        ]
+      },
+      {
+        id: 'sts2mod',
+        featured: false,
+        title: 'Slay the Spire 2 Mod',
+        subtitle: 'Godot / C# · Modding',
+        categories: ['godot', 'tooling'],
+        badges: ['Custom Cards', 'Powers & Tooltips', 'UI Energy Icons'],
+        summary: 'Gameplay mod extending Slay the Spire 2 with custom cards, status powers, dynamic tooltip formatting, and multi-layered UI energy icons.',
+        roleShort: 'Solo Mod Developer',
+        duration: 'Ongoing Side Project',
+        mediaLabel: 'assets/sts2-mod-showcase.webm (Replace with card & tooltip preview)',
+        roles: [
+          'Implemented custom card mechanics and composable status powers using Godot and C#.',
+          'Engineered dynamic tooltip parsing so card descriptions stay accurate as stats scale.',
+          'Built multi-layered UI energy icons with clean visual hierarchy matching the base game aesthetic.'
+        ],
+        codeTitle: 'CustomEnergyIcon.cs — Layered UI Resource Display',
+        codeSnippet: `public partial class CustomEnergyIcon : Control
+{
+    [Export] public TextureRect BaseLayer { get; set; }
+    [Export] public TextureRect GlowLayer { get; set; }
+    [Export] public Label CostLabel { get; set; }
+
+    public void UpdateCost(int currentCost, int baseCost, bool isAffordable)
+    {
+        CostLabel.Text = currentCost.ToString();
+        CostLabel.Modulate = currentCost < baseCost
+            ? Colors.LightGreen
+            : (isAffordable ? Colors.White : Colors.IndianRed);
+
+        GlowLayer.Visible = isAffordable;
+    }
+}`,
+        challenges: [
+          'Working inside an existing game architecture strengthened my reading, debugging, and defensive coding skills.',
+          'Ensuring custom UI icons scaled cleanly across different resolutions and card hover states.'
+        ],
+        links: [
+          { label: 'Mod Source (GitHub)', url: 'https://github.com/your-username/sts2-mod' }
+        ]
+      },
+      {
+        id: 'physics3d',
+        featured: false,
+        title: '3D Physics Arena Prototype',
+        subtitle: 'Unity / C# · Physics',
+        categories: ['unity'],
+        badges: ['Dual-Mode Fans', 'Momentum Anchors', 'Grapple Hook'],
+        summary: '3D movement sandbox exploring dual-mode wind fans, momentum-storing anchor points, and spring-driven grapple hook traversal.',
+        roleShort: 'Solo Gameplay Programmer',
+        duration: 'R&D Prototype',
+        mediaLabel: 'assets/physics-arena-demo.webm (Replace with grapple & fan physics clip)',
+        roles: [
+          'Built dual-mode directional fans (push/pull) with clean visual force-field indicators.',
+          'Created momentum-storing anchors that capture player velocity on entry and redirect it on release.',
+          'Implemented a grapple hook controller tuned for satisfying swing arcs and mid-air recovery.'
+        ],
+        codeTitle: 'MomentumAnchor.cs — Velocity Capture & Redirection',
+        codeSnippet: `public void ReleasePlayer(Rigidbody rb, Vector3 exitDirection, float boostMultiplier)
+{
+    float storedSpeed = Mathf.Max(_capturedVelocity.magnitude, _minExitSpeed);
+    Vector3 finalVelocity = exitDirection.normalized * (storedSpeed * boostMultiplier);
+
+    rb.velocity = Vector3.zero;
+    rb.AddForce(finalVelocity, ForceMode.VelocityChange);
+}`,
+        challenges: [
+          'Preventing unpredictable physics spikes when stacking fan forces with grapple releases; fixed with clamped velocity budgets.',
+          'Tuning feel curves so momentum felt empowering rather than punishing during missed jumps.'
+        ],
+        links: [
+          { label: 'Prototype Code (GitHub)', url: 'https://github.com/your-username/3d-physics-arena' }
+        ]
+      }
+    ];
+
+    const projectsGrid = document.getElementById('projectsGrid');
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const modal = document.getElementById('caseStudyModal');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalContent = document.getElementById('modalContent');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalMeta = document.getElementById('modalMeta');
+    const modalBody = document.getElementById('modalBody');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    // Render Project Cards
+    function renderProjects(filter = 'all') {
+      const filtered = PROJECTS.filter(p => filter === 'all' || p.categories.includes(filter));
+
+      projectsGrid.innerHTML = filtered.map(project => {
+        const isFeatured = project.featured && filter === 'all';
+        return `
+          <article
+            onclick="openCaseStudy('${project.id}')"
+            class="group cursor-pointer rounded-2xl bg-panel border ${
+              isFeatured ? 'border-sky-500/40 md:col-span-2' : 'border-borderMuted'
+            } hover:border-accent/70 hover:bg-panelHover transition-all p-6 flex flex-col justify-between gap-5 relative overflow-hidden"
+          >
+            ${isFeatured ? `<div class="absolute top-0 right-0 px-3 py-1 bg-sky-500/15 border-b border-l border-sky-500/30 rounded-bl-xl font-mono text-[11px] text-sky-300">Featured Project</div>` : ''}
+
+            <div>
+              <div class="font-mono text-xs text-slate-400 mb-2 flex items-center gap-2">
+                <span>${project.subtitle}</span>
+              </div>
+
+              <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-accent transition-colors mb-2.5">
+                ${project.title}
+              </h3>
+
+              <p class="text-sm text-slate-400 leading-relaxed ${isFeatured ? 'max-w-3xl' : ''} mb-4">
+                ${project.summary}
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                ${project.badges.map(b => `
+                  <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderMuted font-mono text-[11px] text-slate-300">
+                    ${b}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-borderMuted/60 flex items-center justify-between gap-4">
+              <span class="text-xs font-mono text-slate-400">Role: <span class="text-slate-200">${project.roleShort}</span></span>
+              <span class="inline-flex items-center gap-1.5 text-sm font-medium text-accent group-hover:translate-x-1 transition-transform">
+                Read Case Study
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Filter Tab Click Handlers
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const filter = tab.getAttribute('data-filter');
+        filterTabs.forEach(t => {
+          t.classList.remove('bg-sky-500/15', 'border-sky-400/60', 'text-sky-300');
+          t.classList.add('bg-panel', 'border-borderMuted', 'text-slate-400');
+        });
+        tab.classList.remove('bg-panel', 'border-borderMuted', 'text-slate-400');
+        tab.classList.add('bg-sky-500/15', 'border-sky-400/60', 'text-sky-300');
+        renderProjects(filter);
+      });
+    });
+
+    // Escape HTML for code snippets
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // Open Case Study Modal
+    window.openCaseStudy = function(projectId) {
+      const project = PROJECTS.find(p => p.id === projectId);
+      if (!project) return;
+
+      modalMeta.textContent = `${project.subtitle}  ·  ${project.duration}`;
+      modalTitle.textContent = project.title;
+
+      modalBody.innerHTML = `
+        <!-- 16:9 Media Placeholder Frame -->
+        <div class="w-full aspect-video rounded-xl bg-panel border border-borderMuted flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+          <div class="w-12 h-12 rounded-full bg-obsidian border border-borderMuted flex items-center justify-center mb-3 text-accent">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </div>
+          <p class="font-mono text-xs sm:text-sm text-slate-300 mb-1">16:9 Gameplay Clip / GIF Frame</p>
+          <p class="font-mono text-[11px] text-slate-500 max-w-md">${project.mediaLabel}</p>
+        </div>
+
+        <!-- Role & Responsibilities -->
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-accent mb-3">// Role & Responsibilities</h4>
+          <ul class="space-y-2 text-sm text-slate-300 list-disc list-inside marker:text-sky-400">
+            ${project.roles.map(r => `<li>${r}</li>`).join('')}
+          </ul>
+        </div>
+
+        <!-- Technical Highlight (Code Block) -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-accent">// Technical Highlight</h4>
+            <span class="font-mono text-[11px] text-slate-400">${project.codeTitle}</span>
+          </div>
+          <pre class="p-4 rounded-xl bg-[#090d13] border border-borderMuted overflow-x-auto text-xs sm:text-[13px] font-mono text-slate-200 leading-relaxed"><code>${escapeHtml(project.codeSnippet)}</code></pre>
+        </div>
+
+        <!-- Challenges & What I Learned -->
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-accent mb-3">// Challenges & What I Learned</h4>
+          <div class="space-y-2.5">
+            ${project.challenges.map(c => `
+              <div class="p-3.5 rounded-lg bg-panel border border-borderMuted/80 text-sm text-slate-300 leading-relaxed">
+                ${c}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- External Links -->
+        <div class="pt-4 border-t border-borderMuted flex flex-wrap gap-3">
+          ${project.links.map(link => `
+            <a
+              href="${link.url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-panel hover:bg-panelHover border border-borderMuted hover:border-accent/60 text-sm text-slate-200 transition-colors"
+            >
+              <span>${link.label}</span>
+              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+            </a>
+          `).join('')}
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      requestAnimationFrame(() => {
+        modalBackdrop.classList.remove('opacity-0');
+        modalContent.classList.remove('opacity-0', 'translate-y-4');
+      });
+    };
+
+    function closeCaseStudy() {
+      modalBackdrop.classList.add('opacity-0');
+      modalContent.classList.add('opacity-0', 'translate-y-4');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }, 200);
+    }
+
+    closeModalBtn.addEventListener('click', closeCaseStudy);
+    modalBackdrop.addEventListener('click', closeCaseStudy);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeCaseStudy();
+      }
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Clipboard Copy Helper (iframe-safe)
+    window.copyEmail = function(email) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied: ${email}`);
+      } catch (err) {
+        showToast(`Email: ${email}`);
+      }
+      document.body.removeChild(tempInput);
+    };
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2400);
+    }
+
+    // Initial render
+    renderProjects('all');
+  </script>
+</body>
+</html>
