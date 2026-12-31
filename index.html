@@ -68,8 +68,14 @@
   <header class="sticky top-0 z-40 border-b border-borderMuted bg-base/85 backdrop-blur-md">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="#top" class="flex items-center gap-2.5 group">
-        <div class="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center font-mono text-sm font-semibold text-accent">
-          JJ
+        <div class="relative w-9 h-9 rounded-full overflow-hidden bg-sky-500/15 border border-sky-400/40 flex items-center justify-center font-mono text-xs font-semibold text-accent shrink-0">
+          <img
+            src="assets/profilepic.jpg"
+            alt="Jonas Jonason"
+            class="w-full h-full object-cover object-top"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <span class="hidden">JJ</span>
         </div>
         <span class="font-semibold tracking-tight text-slate-100 group-hover:text-white transition-colors">Jonas Jonason</span>
       </a>
@@ -132,43 +138,43 @@
         </div>
       </div>
 
-      <!-- Filter Tabs -->
-      <div class="flex flex-wrap gap-2 mb-6">
-        <button data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-sky-500/20 border border-sky-400/40 text-sky-200 transition-colors">
-          All
-        </button>
-        <button data-filter="programming" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-panel border border-borderMuted text-slate-300 hover:text-white transition-colors">
-          Programming &amp; Audio
-        </button>
-        <button data-filter="design" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-panel border border-borderMuted text-slate-300 hover:text-white transition-colors">
-          Game Design
-        </button>
-      </div>
-
-      <!-- Projects Grid -->
-      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
-    </section>
-
-    <!-- About & Readiness Section -->
+    <!-- About Section -->
     <section id="about" class="max-w-5xl mx-auto px-4 sm:px-6 py-16 border-t border-borderMuted">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-        <div>
-          <h2 class="text-2xl font-bold text-white tracking-tight mb-4">About Me</h2>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
-            I'm studying Game Programming at Futuregames in Stockholm, bringing a background in industrial optimization and systems thinking into game development. I enjoy bridging the gap between technical implementation and player feel—especially around audio feedback, tooling, and structured playtesting.
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-8 items-start">
+        <div class="md:col-span-3 space-y-4">
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">About Me</h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            I'm Jonas, a Game Programming student at Futuregames in Stockholm transitioning from a background in industrial optimization and systems thinking into game development. I like understanding how systems connect—and then stripping away friction so teams can test, hear, and feel changes faster.
           </p>
           <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
-            Currently preparing for LIA (internship) and building out portfolio case studies that clearly separate what I personally built and designed from team contributions.
+            On <span class="text-slate-200 font-medium">Horsing Around</span> (Game Project 1), I focused on audio design &amp; programming alongside building an internal playtest devtool to make iteration smoother. I also enjoy puzzle design and rapid prototyping, like my two puzzle contributions to the game jam entry <span class="text-slate-200 font-medium">Memento</span>.
+          </p>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+            Outside of coursework, I'm sharpening my C# and C++ fundamentals while preparing for my upcoming LIA (internship) in Stockholm—looking for a team where I can contribute to gameplay systems, audio integration, or developer tooling.
           </p>
         </div>
 
-        <!-- Interactive Mid-Point Checklist -->
-        <div class="rounded-2xl bg-panel border border-borderMuted p-6">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="font-semibold text-white text-sm">Portfolio Readiness Checklist</h3>
-            <span id="checklistCount" class="font-mono text-xs text-accent">0 / 4</span>
+        <!-- Focus & Background Card -->
+        <div class="md:col-span-2 rounded-2xl bg-panel border border-borderMuted p-6 space-y-5">
+          <div>
+            <h3 class="font-mono text-xs uppercase tracking-wider text-accent mb-2">Focus Areas</h3>
+            <ul class="space-y-1.5 text-sm text-slate-300">
+              <li>• Audio Design &amp; Programming</li>
+              <li>• Playtest &amp; Workflow Tooling</li>
+              <li>• Gameplay Systems &amp; Iteration</li>
+              <li>• Puzzle &amp; Level Design</li>
+            </ul>
           </div>
-          <div id="checklistItems" class="space-y-3 text-sm"></div>
+          <div class="pt-4 border-t border-borderMuted">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-accent mb-2">Background</h3>
+            <p class="text-sm text-slate-300">Futuregames Stockholm — Game Programming</p>
+            <p class="text-xs text-slate-400 mt-1">Prior experience in industrial optimization &amp; process improvement.</p>
+          </div>
+          <div class="pt-4 border-t border-borderMuted">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-accent mb-2">Location &amp; Status</h3>
+            <p class="text-sm text-slate-300">Stockholm, Sweden</p>
+            <p class="text-xs text-emerald-300 mt-1">Open for LIA (Internship)</p>
+          </div>
         </div>
       </div>
     </section>
@@ -481,41 +487,9 @@
       });
     });
 
-    // Mid-Point Readiness Checklist (saved in localStorage)
-    const checklistData = [
-      { id: 'c1', label: 'Add assets/gp1-trailer.mp4 to repo' },
-      { id: 'c2', label: 'Record short breakdown clip of GP1 playtest devtool' },
-      { id: 'c3', label: 'Pin top repositories on GitHub (Tofufarfar)' },
-      { id: 'c4', label: 'Get peer feedback on portfolio draft' },
-    ];
-    const checklistContainer = document.getElementById('checklistItems');
-    const checklistCount = document.getElementById('checklistCount');
-
-    function renderChecklist() {
-      const saved = JSON.parse(localStorage.getItem('jonas_portfolio_checklist') || '{}');
-      const doneCount = checklistData.filter(item => saved[item.id]).length;
-      checklistCount.textContent = `${doneCount} / ${checklistData.length}`;
-      checklistContainer.innerHTML = checklistData.map(item => `
-        <label class="flex items-center gap-3 cursor-pointer group">
-          <input type="checkbox" data-id="${item.id}" ${saved[item.id] ? 'checked' : ''} class="w-4 h-4 rounded border-borderMuted bg-base text-sky-500 focus:ring-sky-500/40" />
-          <span class="${saved[item.id] ? 'line-through text-slate-500' : 'text-slate-300 group-hover:text-white'} transition-colors">${item.label}</span>
-        </label>
-      `).join('');
-
-      checklistContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-        cb.addEventListener('change', (e) => {
-          const current = JSON.parse(localStorage.getItem('jonas_portfolio_checklist') || '{}');
-          current[e.target.dataset.id] = e.target.checked;
-          localStorage.setItem('jonas_portfolio_checklist', JSON.stringify(current));
-          renderChecklist();
-        });
-      });
-    }
-
     // Init
     document.getElementById('year').textContent = new Date().getFullYear();
     renderProjects('all');
-    renderChecklist();
   </script>
 </body>
 </html>
