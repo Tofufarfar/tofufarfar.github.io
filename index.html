@@ -68,15 +68,6 @@
   <header class="sticky top-0 z-40 border-b border-borderMuted bg-base/85 backdrop-blur-md">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="#top" class="flex items-center gap-2.5 group">
-        <div class="relative w-9 h-9 rounded-full overflow-hidden bg-sky-500/15 border border-sky-400/40 flex items-center justify-center font-mono text-xs font-semibold text-accent shrink-0">
-          <img
-            src="assets/profilepic.jpg"
-            alt="Jonas Jonason"
-            class="w-full h-full object-cover object-top"
-            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-          />
-          <span class="hidden">JJ</span>
-        </div>
         <span class="font-semibold tracking-tight text-slate-100 group-hover:text-white transition-colors">Jonas Jonason</span>
       </a>
 
@@ -95,10 +86,23 @@
 
     <!-- Hero Section -->
     <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-16 pb-14 sm:pt-24 sm:pb-20">
-      <p class="font-mono text-xs sm:text-sm text-accent mb-3">Game Programmer · Futuregames Stockholm</p>
-      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white max-w-3xl leading-tight">
-        Building responsive gameplay systems, audio tools, and playtest workflows.
-      </h1>
+      <div class="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-10 mb-8">
+        <div class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden bg-sky-500/15 border-2 border-sky-400/40 shadow-xl shadow-sky-950/30 flex items-center justify-center font-mono text-3xl font-semibold text-accent shrink-0">
+          <img
+            src="assets/profilepic.jpg"
+            alt="Jonas Jonason"
+            class="w-full h-full object-cover object-top"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <span class="hidden">JJ</span>
+        </div>
+        <div>
+          <p class="font-mono text-xs sm:text-sm text-accent mb-3">Game Programmer · Futuregames Stockholm</p>
+          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white max-w-3xl leading-tight">
+            Building responsive gameplay systems, audio tools, and playtest workflows.
+          </h1>
+        </div>
+      </div>
       <p class="mt-5 text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
         Transitioning from industrial optimization into game development. Focused on C#, Unity, audio programming &amp; design, and lightweight developer tools that help teams iterate faster.
       </p>
@@ -137,6 +141,9 @@
           <p class="text-slate-400 text-sm mt-1">Hover to preview · Click any project for full breakdown &amp; audio.</p>
         </div>
       </div>
+
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
 
     <!-- About Section -->
     <section id="about" class="max-w-5xl mx-auto px-4 sm:px-6 py-16 border-t border-borderMuted">
