@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jonas Jonason — Gameplay Programmer Portfolio</title>
+  <title>Jonas Jonason | Game Programming Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,9 +28,32 @@
     };
   </script>
   <style>
+    :root {
+      color-scheme: dark;
+    }
     body {
       background-color: #0a0e14;
       color: #e2e8f0;
+    }
+
+    /* Fallback text colors in case Tailwind CDN is blocked or slow */
+    h1, h2, h3, h4 {
+      color: #f8fafc;
+    }
+    p {
+      color: #cbd5e1;
+    }
+    #about h2, #about h3 {
+      color: #f8fafc !important;
+    }
+    #about p, #about li {
+      color: #cbd5e1 !important;
+    }
+    #about .text-emerald-300 {
+      color: #6ee7b7 !important;
+    }
+    #about .text-accent {
+      color: #38bdf8 !important;
     }
 
     /* Animated placeholder preview for projects without an MP4 yet */
@@ -97,14 +120,14 @@
           <span class="hidden">JJ</span>
         </div>
         <div>
-          <p class="font-mono text-xs sm:text-sm text-accent mb-3">Game Programmer · Futuregames Stockholm</p>
+          <p class="font-mono text-xs sm:text-sm text-accent mb-3">Game Programming Student · Futuregames Stockholm</p>
           <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white max-w-3xl leading-tight">
-            Building responsive gameplay systems, audio tools, and playtest workflows.
+            Generalist programmer exploring gameplay, tools, and whatever the team needs.
           </h1>
         </div>
       </div>
       <p class="mt-5 text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
-        Transitioning from industrial optimization into game development. Focused on C#, Unity, audio programming &amp; design, and lightweight developer tools that help teams iterate faster.
+        Transitioning from industrial optimization into game development. Right now I'm mostly a generalist working with C# and Unity, leaning toward gameplay or tools programming, and happy to jump into debugging and problem solving wherever it's needed.
       </p>
 
       <div class="mt-8 flex flex-wrap items-center gap-3">
@@ -126,10 +149,10 @@
       <div class="mt-10 flex flex-wrap gap-2">
         <span class="px-3 py-1 rounded-lg bg-panel border border-borderMuted font-mono text-xs text-slate-300">C#</span>
         <span class="px-3 py-1 rounded-lg bg-panel border border-borderMuted font-mono text-xs text-slate-300">Unity</span>
-        <span class="px-3 py-1 rounded-lg bg-panel border border-borderMuted font-mono text-xs text-slate-300">C++</span>
-        <span class="px-3 py-1 rounded-lg bg-panel border border-borderMuted font-mono text-xs text-slate-300">Audio Programming &amp; Design</span>
-        <span class="px-3 py-1 rounded-lg bg-panel border border-borderMuted font-mono text-xs text-slate-300">Playtest Tooling</span>
-        <span class="px-3 py-1 rounded-lg bg-panel border border-borderMuted font-mono text-xs text-slate-300">Git</span>
+        <span class="px-3 py-1 rounded-lg bg-panel border border-borderMuted font-mono text-xs text-slate-300">Audio Programming</span>
+        <span class="px-3 py-1 rounded-lg bg-panel border border-borderMuted font-mono text-xs text-slate-300">Audacity</span>
+        <span class="px-3 py-1 rounded-lg bg-panel border border-borderMuted font-mono text-xs text-slate-300">Playtest &amp; Accessibility Tooling</span>
+        <span class="px-3 py-1 rounded-lg bg-panel border border-borderMuted font-mono text-xs text-slate-300">Perforce &amp; Git</span>
       </div>
     </section>
 
@@ -138,7 +161,7 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
           <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Featured Projects</h2>
-          <p class="text-slate-400 text-sm mt-1">Hover to preview · Click any project for full breakdown &amp; audio.</p>
+          <p class="text-slate-400 text-sm mt-1">Hover to preview · Click any project for honest ownership breakdown &amp; takeaways.</p>
         </div>
       </div>
 
@@ -151,13 +174,13 @@
         <div class="md:col-span-3 space-y-4">
           <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">About Me</h2>
           <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            I'm Jonas, a Game Programming student at Futuregames in Stockholm transitioning from a background in industrial optimization and systems thinking into game development. I like understanding how systems connect—and then stripping away friction so teams can test, hear, and feel changes faster.
+            I'm Jonas, a Game Programming student at Futuregames in Stockholm transitioning from industrial optimization and systems thinking into game development. I like understanding how systems connect and making things easier for designers and teammates to drop in, test, and iterate on.
           </p>
           <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
-            On <span class="text-slate-200 font-medium">Horsing Around</span> (Game Project 1), I focused on audio design &amp; programming alongside building an internal playtest devtool to make iteration smoother. I also enjoy puzzle design and rapid prototyping, like my two puzzle contributions to the game jam entry <span class="text-slate-200 font-medium">Memento</span>.
+            On <span class="text-slate-200 font-medium">Horsing Around</span> (Game Project 1), I owned the modular audio and music architecture, built a variable game-speed tool for playtesting and accessibility, created the checkpoint progression scripts, and stepped in to help teammates debug physics and manager issues. I also contributed two puzzles to the game jam entry <span class="text-slate-200 font-medium">Memento</span>.
           </p>
           <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
-            Outside of coursework, I'm sharpening my C# and C++ fundamentals while preparing for my upcoming LIA (internship) in Stockholm—looking for a team where I can contribute to gameplay systems, audio integration, or developer tooling.
+            Coming off a fast-paced team project taught me a lot about both technical craft, like 2D vs. 3D audio rolloff and single-owner engine state, and team habits like clear deadlines, early scope alignment, and Perforce hygiene. I'm currently sharpening my C# and C++ fundamentals as I prepare for my upcoming LIA (internship) in Stockholm.
           </p>
         </div>
 
@@ -166,15 +189,15 @@
           <div>
             <h3 class="font-mono text-xs uppercase tracking-wider text-accent mb-2">Focus Areas</h3>
             <ul class="space-y-1.5 text-sm text-slate-300">
-              <li>• Audio Design &amp; Programming</li>
-              <li>• Playtest &amp; Workflow Tooling</li>
-              <li>• Gameplay Systems &amp; Iteration</li>
-              <li>• Puzzle &amp; Level Design</li>
+              <li>• Gameplay Systems &amp; Prototyping</li>
+              <li>• Tools &amp; Playtest Utilities</li>
+              <li>• Audio Implementation</li>
+              <li>• Cross-Team Debugging &amp; Puzzles</li>
             </ul>
           </div>
           <div class="pt-4 border-t border-borderMuted">
             <h3 class="font-mono text-xs uppercase tracking-wider text-accent mb-2">Background</h3>
-            <p class="text-sm text-slate-300">Futuregames Stockholm — Game Programming</p>
+            <p class="text-sm text-slate-300">Futuregames Stockholm, Game Programming</p>
             <p class="text-xs text-slate-400 mt-1">Prior experience in industrial optimization &amp; process improvement.</p>
           </div>
           <div class="pt-4 border-t border-borderMuted">
@@ -218,29 +241,37 @@
         featured: true,
         category: 'programming',
         title: 'Horsing Around',
-        tagline: 'Two players. Four buttons. One silly horse.',
-        roleShort: 'Audio Design & Programming · Playtest Devtool',
-        duration: 'Game Project 1 (Team Project)',
+        tagline: 'Comedic co-op physics platformer with an Active Ragdoll horse.',
+        roleShort: 'Audio Architecture · Accessibility Tooling · Checkpoints',
+        duration: 'Game Project 1 (2 Weeks Build Time)',
         staticSrc: 'assets/gp1-poster.png',
         videoSrc: 'assets/gp1-trailer.mp4',
         mediaLabel: 'assets/gp1-trailer.mp4',
         roles: [
-          'Audio design & SFX sourcing for silly physics-driven comedy beats',
-          'Unity audio programming & trigger integration for player actions and collisions',
-          'Built a custom playtest devtool to speed up iteration and gather clearer test data',
+          'Built the audio and music system with separate volume controls and per-level music crossfading',
+          'Created a variable game-speed tool for playtesting and accessibility, plus checkpoint progression scripts',
+          'Helped teammates debug physics traps, manager conflicts, and integration issues'
         ],
-        summary: 'A chaotic two-player co-op game where two players share control of one clumsy horse using four buttons. My focus on the portfolio is strictly on the systems I owned directly: audio programming/design and our internal playtest devtool.',
+        summary: 'A comedic co-op physics platformer built in Unity where players navigate surreal obstacle courses inspired by the dreams of 8 to 9-year-olds. My focus was building reliable, designer-friendly systems, keeping the audio clear, and stepping in to help debug wherever the team needed it.',
         highlights: [
           {
-            title: 'Audio Design & Programming',
-            text: 'Designed and wired responsive sound effects for hooves, collisions, jumps, and comedic timing so the shared controls feel snappy and readable even during chaotic fails.'
+            title: 'Spatial & Mixable Audio',
+            text: 'Built the SFX and music systems with 3D spatial rolloff so sounds stopped bleeding across the level, separate Master, Music, and SFX volume controls, crossfading music per level, and trigger cooldowns so ragdoll collisions did not spam ambient clips.'
           },
           {
-            title: 'Playtest Devtool',
-            text: 'Created a lightweight in-editor / runtime devtool used during team playtests to capture feedback and reduce turnaround time between testing rounds.'
+            title: 'Variable Game Speed',
+            text: 'Created a runtime game-speed control for both playtesting and accessibility, letting players slow down tricky physics timing windows while keeping their chosen speed after pausing.'
+          },
+          {
+            title: 'Checkpoints & Designer Support',
+            text: 'Wrote the checkpoint system for quick recovery, moved enemy audio into asset files so non-programmers could swap clips easily, and exposed movement tuning sliders during early prototyping.'
+          },
+          {
+            title: 'What I Would Refactor',
+            text: 'Looking back, I would keep a single owner for global game speed so scripts do not overwrite each other, safely handle zero volume in the mixer math, and combine duplicate ambient trigger scripts into one reusable component.'
           }
         ],
-        retrospective: 'Separating pure audio/tooling responsibilities from general gameplay tweaks made it much easier to keep sound cues synced with physics state changes without breaking other teammates’ scenes.',
+        retrospective: 'Even though early scope pivots and Perforce merge issues squeezed our build time down to two chaotic weeks, I am really pleased with how fun the game turned out. Regular check-ins and debriefs built great camaraderie and helped us pull together. My biggest takeaways for the next project: lock down the core design earlier, keep clear ownership of shared state, and take time up front to understand version-control workflows.',
         links: []
       },
       {
@@ -252,8 +283,8 @@
         roleShort: 'Puzzle Design',
         duration: 'Game Jam Entry',
         staticSrc: 'assets/memento-poster.png',
-        videoSrc: '',
-        mediaLabel: 'Playable on itch.io',
+        videoSrc: 'assets/Memento1.mp4',
+        mediaLabel: 'assets/Memento1.mp4',
         roles: [
           'Designed two core puzzles for the jam submission',
           'Focused on clarity, pacing, and player discovery over raw code complexity',
